@@ -20,6 +20,7 @@ Confirmed working, with Firmwares:
 
 Confirmed working, with Firmwares:
 - 1.7
+- 3.14 (if correct key and iv value is provided in configuration)
 
 ### SF-GGS-PS10 (Powerstrip 10 outlets)
 
