@@ -39,7 +39,49 @@ With Firmwares:
 You mainly need to specify the `mac_address` of your SpiderFarmer GGS and which sensors to use.
 
 For newer firmware you also need to specify encryption key and iv.
-The key / iv is specific to the product and possible firmware, currently you are on your own how to get the correct key/iv
+The key / iv is specific to the product and possible firmware. Please set them matching your product.
+
+PS5:
+````
+    spiderfarmer_aes_key: mKli62mtym9j6Odi
+    spiderfarmer_aes_iv: h411AfTnVVusvsjE
+````
+
+PS10:
+````
+    spiderfarmer_aes_key: lVIlATSlxaS1btfd
+    spiderfarmer_aes_iv: 84Rf7SUkinfvxNlc
+````
+
+CB:
+````
+    spiderfarmer_aes_key: iVi6D24KxbrvXUuO
+    spiderfarmer_aes_iv: RnWokNEvKW6LcWJg#
+````
+
+LC:
+````
+    spiderfarmer_aes_key: BkJu61kLt3afuogT
+    spiderfarmer_aes_iv: 2AKVNUbU4mvU3Elt
+````
+
+Unknown (1007, please raise a ticket to confirm which HW is using it):
+````
+    spiderfarmer_aes_key: FIUz0N1xrmaaso61
+    spiderfarmer_aes_iv: 75YdgtITdMfiyS5x
+````
+
+Unknown (1008, please raise a ticket to confirm which HW is using it):
+````
+    spiderfarmer_aes_key: v04Y436txRWeHd6w
+    spiderfarmer_aes_iv: 2pci13UbdjPR1blE
+````
+
+Unknown (0, please raise a ticket to confirm which HW is using it):
+````
+    spiderfarmer_aes_key: bt3MSw3YDM0gRdEP
+    spiderfarmer_aes_iv: J4G0M9dX1f1v3fXr
+````
 
 ````
 esphome:
