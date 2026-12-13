@@ -13,6 +13,17 @@ namespace esphome
     {
         static const char* const TAG = "spiderfarmer_ble";
 
+        inline std::string format_hex(const uint8_t *data, size_t size) {
+            std::string result(size * 2, '\0');
+            esphome::format_hex_to(
+                result.data(),
+                result.size() + 1,
+                data,
+                size
+            );
+            return result;
+        }
+
         void data_data(std::string title, const std::string& str)
         {
             for (std::size_t i = 0; i < str.size(); i += 50) {
@@ -81,7 +92,7 @@ namespace esphome
 
             status = psa_import_key(&attr, (const uint8_t*)key, 16, &key_id);
 
-            ESP_LOGV(TAG, "IMPORT KEY: %d", status);
+            ESP_LOGV(TAG, "IMPORT KEY: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             psa_cipher_operation_t operation = PSA_CIPHER_OPERATION_INIT;
@@ -89,12 +100,12 @@ namespace esphome
 
             status = psa_cipher_encrypt_setup(&operation, key_id, PSA_ALG_CBC_NO_PADDING);
 
-            ESP_LOGV(TAG, "SETUP KEY: %d", status);
+            ESP_LOGV(TAG, "SETUP KEY: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             status = psa_cipher_set_iv(&operation, (const uint8_t*)iv, 16);
 
-            ESP_LOGV(TAG, "SETUP IV: %d", status);
+            ESP_LOGV(TAG, "SETUP IV: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             status = psa_cipher_update(&operation,
@@ -102,7 +113,7 @@ namespace esphome
                                        ciphertext, ciphertext_size,
                                        &output_len);
 
-            ESP_LOGV(TAG, "UPDATE WITH DATA: %d", status);
+            ESP_LOGV(TAG, "UPDATE WITH DATA: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             total_len += output_len;
@@ -112,7 +123,7 @@ namespace esphome
                                        ciphertext_size - total_len,
                                        &output_len);
 
-            ESP_LOGV(TAG, "FIN: %d", status);
+            ESP_LOGV(TAG, "FIN: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             total_len += output_len;
@@ -143,7 +154,7 @@ namespace esphome
 
             status = psa_import_key(&attr, (const uint8_t*)key, 16, &key_id);
 
-            ESP_LOGV(TAG, "IMPORT KEY: %d", status);
+            ESP_LOGV(TAG, "IMPORT KEY: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             psa_cipher_operation_t operation = PSA_CIPHER_OPERATION_INIT;
@@ -151,12 +162,12 @@ namespace esphome
 
             status = psa_cipher_decrypt_setup(&operation, key_id, PSA_ALG_CBC_NO_PADDING);
 
-            ESP_LOGV(TAG, "SETUP KEY: %d", status);
+            ESP_LOGV(TAG, "SETUP KEY: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             status = psa_cipher_set_iv(&operation, (const uint8_t*)iv, 16);
 
-            ESP_LOGV(TAG, "SETUP IV: %d", status);
+            ESP_LOGV(TAG, "SETUP IV: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             status = psa_cipher_update(&operation,
@@ -164,7 +175,7 @@ namespace esphome
                                        plaintext, plaintext_size,
                                        &output_len);
 
-            ESP_LOGV(TAG, "UPDATE WITH DATA: %d", status);
+            ESP_LOGV(TAG, "UPDATE WITH DATA: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             total_len += output_len;
@@ -174,7 +185,7 @@ namespace esphome
                                        plaintext_size - total_len,
                                        &output_len);
 
-            ESP_LOGV(TAG, "FIN: %d", status);
+            ESP_LOGV(TAG, "FIN: %ld", status);
             if (status != PSA_SUCCESS) return status;
 
             total_len += output_len;
@@ -637,7 +648,7 @@ namespace esphome
                 uint16_t calculated_crc = crc16(data, 20 + block_size);
 
                 ESP_LOGD(TAG, "HEADER: %s", format_hex(data, 20).c_str());
-                ESP_LOGD(TAG, "Decoded: MSG: %s TOTAL: %d OFF: %d SIZE: %d CRC: %d vs %d", format_hex(msgtype, 2).c_str(), total_size, block_offset, block_size, calculated_crc, package_crc);
+                ESP_LOGD(TAG, "Decoded: MSG: %s TOTAL: %ld OFF: %ld SIZE: %d CRC: %d vs %d", format_hex(msgtype, 2).c_str(), total_size, block_offset, block_size, calculated_crc, package_crc);
 
                 if (package_crc != calculated_crc)
                 {
@@ -709,7 +720,7 @@ namespace esphome
                     );
 
                     if (status != PSA_SUCCESS) {
-                        ESP_LOGW(TAG, "ERR DECRYPTING: %d", status);
+                        ESP_LOGW(TAG, "ERR DECRYPTING: %ld", status);
                     }
                 }
                 else
@@ -769,7 +780,7 @@ namespace esphome
             );
 
             if (status != PSA_SUCCESS) {
-                ESP_LOGW(TAG, "ERR ENCRYPTING: %d", status);
+                ESP_LOGW(TAG, "ERR ENCRYPTING: %ld", status);
             }
 
             data_data("SEND ENCRYPTED DATA", format_hex(ciphertext, ciphertext_len).c_str());
